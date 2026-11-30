@@ -74,7 +74,7 @@
     "inLanguage": ["ja","en","ru","ko","fr","it","de","es","tr","zh-CN","zh-TW","pl"],
     "browserRequirements": "Requires JavaScript",
     "url": "https://nonogram-solver-creator.vercel.app/it/",
-    "softwareVersion": "2.4.1",
+    "softwareVersion": "2.5.0",
     "author": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/",
                 "sameAs": ["https://coconala.com/users/737430"] },
     "publisher": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/" }
@@ -101,6 +101,7 @@
   <link rel="stylesheet" href="css/ai-import.css">
   <link rel="stylesheet" href="css/puzzle-search.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="text/text-creator.css">
 </head>
 <body>
 <div id="app">
@@ -109,7 +110,7 @@
   <header id="header">
     <div id="header-left">
       <h1 data-i18n="app.title">Crucipixel — Risolutore definitivo</h1>
-      <a data-nav="changelog" href="en/changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.4.1</a>
+      <a data-nav="changelog" href="en/changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.5.0</a>
       <nav id="header-nav" aria-label="Help">
         <a data-nav="app" href="it/" aria-current="page" data-i18n="nav.app">App</a>
         <a data-nav="guide" href="en/guide/" data-i18n="nav.guide">Come si usa</a>
@@ -156,6 +157,7 @@
     <button class="tab-btn active" data-tab="solver" data-i18n="tab.solver">Risolutore</button>
     <button class="tab-btn" data-tab="creator" data-i18n="tab.creator">Creatore</button>
     <button class="tab-btn" data-tab="qr" data-i18n="tab.qr">QR Code</button>
+    <button class="tab-btn" data-tab="text" data-i18n="tab.text">Testo</button>
   </nav>
 
   <!-- ═══════════════════════════════════════════════════════ -->
@@ -206,6 +208,21 @@
           <label for="step-interval">⏱</label>
           <input type="number" id="step-interval" value="200" min="50" max="5000" step="50">
           <span data-i18n="common.ms">ms</span>
+        </div>
+        <!-- 解き方を見せる（最速で 1マス／1本ずつ） -->
+        <div class="btn-grid-2">
+          <button class="btn-secondary" id="btn-by-cell" data-i18n="solver.byCell">🔲 Casella per casella</button>
+          <button class="btn-secondary" id="btn-by-line" data-i18n="solver.byLine">📏 Riga per riga</button>
+        </div>
+        <div class="speed-row">
+          <label for="visual-speed" data-i18n="solver.speed">Velocità</label>
+          <select id="visual-speed">
+            <option value="1">×1</option>
+            <option value="2">×2</option>
+            <option value="5">×5</option>
+            <option value="10">×10</option>
+            <option value="50">×50</option>
+          </select>
         </div>
       </section>
 
@@ -272,6 +289,8 @@
           <button type="button" class="btn-primary" data-proxy="btn-solve" data-i18n="solver.run">▶ Risolvi</button>
           <button type="button" class="btn-secondary" data-proxy="btn-step" data-i18n="solver.step">⏯ Passo</button>
           <button type="button" class="btn-secondary" data-proxy="btn-auto-step" data-i18n="solver.auto">⏩ Auto ▶</button>
+          <button type="button" class="btn-secondary" data-proxy="btn-by-cell" data-i18n="solver.byCell">🔲 Casella per casella</button>
+          <button type="button" class="btn-secondary" data-proxy="btn-by-line" data-i18n="solver.byLine">📏 Riga per riga</button>
         </div>
       </div>
 
@@ -640,6 +659,104 @@
     </div><!-- #qr-layout -->
   </div><!-- #tab-qr -->
 
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- タブ: 文字（文字を並べて問題を作る）                     -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="tab-text" class="tab-content">
+    <div id="text-layout">
+      <aside id="text-panel">
+
+        <section class="panel-section">
+          <h3 data-i18n="text.canvas">📐 Griglia</h3>
+          <div class="size-inline">
+            <label for="tx-cols" data-i18n="common.cols">Colonne</label>
+            <input type="number" id="tx-cols" value="40" min="5" max="300">
+            <label for="tx-rows" data-i18n="common.rows">Righe</label>
+            <input type="number" id="tx-rows" value="24" min="5" max="300">
+          </div>
+          <button type="button" class="btn-secondary" id="tx-fit" data-i18n="text.fit" title="文字が全部入るように、盤面の大きさを広げる・縮める">⤢ Adatta la griglia al testo</button>
+          <div class="ps-help" id="tx-fit-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="text.boxes">🔤 Caselle di testo</h3>
+          <div id="tx-box-list"></div>
+          <button type="button" class="btn-secondary" id="tx-add" data-i18n="text.add">＋ Aggiungi casella di testo</button>
+        </section>
+
+        <section class="panel-section" id="tx-edit-section">
+          <h3 data-i18n="text.edit">✏ Casella selezionata</h3>
+          <textarea id="tx-text" rows="3" spellcheck="false" data-i18n-placeholder="text.contentPh" placeholder="Scrivi il testo (a capo consentito)"></textarea>
+          <div class="tx-row">
+            <span class="tx-label" data-i18n="text.direction">Direzione</span>
+            <label class="tx-radio"><input type="radio" name="tx-dir" id="tx-dir-h" checked> <span data-i18n="text.horizontal">Orizzontale</span></label>
+            <label class="tx-radio"><input type="radio" name="tx-dir" id="tx-dir-v"> <span data-i18n="text.vertical">Verticale</span></label>
+          </div>
+          <label class="tx-field"><span class="tx-label" data-i18n="text.font">Carattere</span><select id="tx-font"></select></label>
+          <div class="tx-grid2">
+            <label class="tx-field"><span class="tx-label" data-i18n="text.size">Dimensione (caselle)</span><input type="number" id="tx-size" min="2" max="300" value="8"></label>
+            <label class="tx-check"><input type="checkbox" id="tx-bold"> <span data-i18n="text.bold">Grassetto</span></label>
+            <label class="tx-field"><span class="tx-label" data-i18n="text.letterSpacing">Spaziatura lettere</span><input type="number" id="tx-letter" min="-10" max="50" value="0"></label>
+            <label class="tx-field"><span class="tx-label" data-i18n="text.lineSpacing">Interlinea</span><input type="number" id="tx-line" min="-10" max="100" value="1"></label>
+            <label class="tx-field"><span class="tx-label">X</span><input type="number" id="tx-x" value="1"></label>
+            <label class="tx-field"><span class="tx-label">Y</span><input type="number" id="tx-y" value="1"></label>
+          </div>
+          <label class="tx-field"><span class="tx-label" data-i18n="text.align">Allineamento</span>
+            <select id="tx-align">
+              <option value="start" data-i18n="text.alignStart">Sinistra (in alto se verticale)</option>
+              <option value="center" data-i18n="text.alignCenter">Centro</option>
+              <option value="end" data-i18n="text.alignEnd">Destra (in basso se verticale)</option>
+            </select>
+          </label>
+          <div class="ps-help" data-i18n="text.sizeTip">Suggerimento: kanji, lettere e cifre si risolvono bene da 8 caselle. I kana hanno tratti sottili: meglio un carattere extra-grassetto (es. Dela Gothic One).</div>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="text.finish">🎚 Rifinitura</h3>
+          <div class="slider-row">
+            <label><span data-i18n="text.coverage">Soglia (percentuale di riempimento)</span> <span id="tx-coverage-val">50%</span></label>
+            <input type="range" id="tx-coverage" min="10" max="90" step="5" value="50">
+          </div>
+          <label class="tx-check"><input type="checkbox" id="tx-thicken"> <span data-i18n="text.thicken">Ispessisci le linee di 1 casella</span></label>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="search.imageTitle">🔎 Cerca impostazioni risolvibili</h3>
+          <button type="button" class="btn-primary" id="tx-search" data-i18n="search.imageRun">🔎 Cerca impostazioni risolvibili</button>
+          <div class="ps-result" id="tx-search-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="creator.validate">✅ Validazione</h3>
+          <label class="tx-check"><input type="checkbox" id="tx-auto-validate" checked> <span data-i18n="text.autoValidate">Verifica automatica dopo ogni modifica</span></label>
+          <button type="button" class="btn-secondary" id="tx-validate" data-i18n="creator.validateBtn">Verifica soluzione</button>
+          <div id="tx-validate-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section panel-actions">
+          <h3 data-i18n="creator.output">📤 Output</h3>
+          <input type="text" id="tx-name" class="tx-name" data-i18n-placeholder="creator.puzzleName" placeholder="Nome puzzle">
+          <button type="button" class="btn-primary" id="tx-transfer" data-i18n="creator.transfer">➡ Invia al risolutore</button>
+          <div class="btn-grid-2">
+            <button type="button" class="btn-file" id="tx-save" data-i18n="creator.saveTxt">💾 .txt</button>
+            <button type="button" class="btn-secondary" id="tx-print" data-i18n="creator.print">🖨 PDF stampabile</button>
+          </div>
+        </section>
+
+      </aside>
+
+      <div id="text-main">
+        <div id="tx-toolbar">
+          <label class="tx-mode"><input type="radio" name="tx-mode" id="tx-mode-move" checked> <span data-i18n="text.modeMove">✋ Disponi (trascina)</span></label>
+          <label class="tx-mode"><input type="radio" name="tx-mode" id="tx-mode-paint"> <span data-i18n="text.modePaint">✏ Modifica caselle</span></label>
+          <button type="button" class="btn-secondary" id="tx-clear-edits" data-i18n="text.clearEdits">Cancella modifiche</button>
+          <span id="tx-info"></span>
+        </div>
+        <div id="tx-canvas-wrap"><canvas id="tx-canvas"></canvas></div>
+      </div>
+    </div>
+  </div><!-- #tab-text -->
+
 </div><!-- #app -->
 
 <!-- ローディングオーバーレイ -->
@@ -660,7 +777,7 @@
       <a class="sf-text" href="https://www.softex-celware.com/post/nonogram-solver-1" target="_blank" rel="noopener" data-i18n="footer.blog">Blog sull’algoritmo (giapponese)</a>
     </div>
   </div>
-  <p class="sf-version"><span id="footer-version">v2.4.1</span> ・ <a data-nav="changelog" href="en/changelog/" data-i18n="nav.changelog">Novità</a>
+  <p class="sf-version"><span id="footer-version">v2.5.0</span> ・ <a data-nav="changelog" href="en/changelog/" data-i18n="nav.changelog">Novità</a>
      ・ <a data-nav="links" href="en/links/" data-i18n="nav.links">Riviste</a></p>
   <p class="sf-aka">Also known as: Nonogram, Picross, Griddlers, Hanjie, Paint by Numbers, Japanese Crossword,
   お絵かきロジック, イラストロジック, ピクロス, ノノグラム, ロジックアート,
@@ -762,6 +879,7 @@
 <script src="js/sample-puzzle.js"></script>
 <script src="js/tab.js"></script>
 <script src="js/main.js"></script>
+<script src="js/visual-solve.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/ai-import.js"></script>
 <script src="js/puzzle-search.js"></script>
@@ -778,6 +896,7 @@
 <!-- ── QRコードタブ JS ── -->
 <script src="qr/qrcode-lib.js"></script>
 <script src="qr/qr-creator.js"></script>
+<script src="text/text-creator.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => QrCreator.init());
 </script>

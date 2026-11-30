@@ -176,3 +176,7 @@
 @media (max-width: 700px) {
   #quick-solve button { padding: 5px 8px; }
 }
+
+/* ── 1マスずつ・1行ずつ表示: 処理中の行・列のヒント ───────── */
+.rh-cell.vs-active, .ch-cell.vs-active { background: #fde047 !important; }
+#visual-speed { padding: 2px 4px; font-size: 12px; border: 1px solid var(--color-border); border-radius: var(--radius); }

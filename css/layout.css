@@ -31,7 +31,7 @@
 }
 
 /* メイン領域が中身に押し広げられて画面幅を超えないようにする */
-#puzzle-area, #creator-main, #qr-main { min-width: 0; }
+#puzzle-area, #creator-main, #qr-main, #text-main { min-width: 0; }
 #hint-input-field { min-width: 0; }
 #hint-input-label { min-width: 0; }
 
@@ -80,7 +80,8 @@
 /* ── 左メニュー内のボタン: 文字を途中で折り返さない ─────────── */
 #side-panel button,
 #creator-panel button,
-#qr-panel button {
+#qr-panel button,
+#text-panel button {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

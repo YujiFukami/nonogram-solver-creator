@@ -73,7 +73,7 @@
     "inLanguage": ["ja","en","ru","ko","fr","it","de","es","tr","zh-CN","zh-TW","pl"],
     "browserRequirements": "Requires JavaScript",
     "url": "https://nonogram-solver-creator.vercel.app/",
-    "softwareVersion": "2.4.1",
+    "softwareVersion": "2.5.0",
     "author": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/",
                 "sameAs": ["https://coconala.com/users/737430"] },
     "publisher": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/" }
@@ -100,6 +100,7 @@
   <link rel="stylesheet" href="css/ai-import.css">
   <link rel="stylesheet" href="css/puzzle-search.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="text/text-creator.css">
 </head>
 <body>
 <div id="app">
@@ -108,7 +109,7 @@
   <header id="header">
     <div id="header-left">
       <h1 data-i18n="app.title">最強イラストロジック自動解答</h1>
-      <a data-nav="changelog" href="changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.4.1</a>
+      <a data-nav="changelog" href="changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.5.0</a>
       <nav id="header-nav" aria-label="Help">
         <a data-nav="app" href="./" aria-current="page" data-i18n="nav.app">アプリ</a>
         <a data-nav="guide" href="guide/" data-i18n="nav.guide">使い方</a>
@@ -155,6 +156,7 @@
     <button class="tab-btn active" data-tab="solver" data-i18n="tab.solver">解答</button>
     <button class="tab-btn" data-tab="creator" data-i18n="tab.creator">問題作成</button>
     <button class="tab-btn" data-tab="qr" data-i18n="tab.qr">QRコード</button>
+    <button class="tab-btn" data-tab="text" data-i18n="tab.text">文字</button>
   </nav>
 
   <!-- ═══════════════════════════════════════════════════════ -->
@@ -205,6 +207,21 @@
           <label for="step-interval">⏱</label>
           <input type="number" id="step-interval" value="200" min="50" max="5000" step="50">
           <span data-i18n="common.ms">ms</span>
+        </div>
+        <!-- 解き方を見せる（最速で 1マス／1本ずつ） -->
+        <div class="btn-grid-2">
+          <button class="btn-secondary" id="btn-by-cell" data-i18n="solver.byCell">🔲 1マスずつ</button>
+          <button class="btn-secondary" id="btn-by-line" data-i18n="solver.byLine">📏 1行・1列ずつ</button>
+        </div>
+        <div class="speed-row">
+          <label for="visual-speed" data-i18n="solver.speed">速さ</label>
+          <select id="visual-speed">
+            <option value="1">×1</option>
+            <option value="2">×2</option>
+            <option value="5">×5</option>
+            <option value="10">×10</option>
+            <option value="50">×50</option>
+          </select>
         </div>
       </section>
 
@@ -271,6 +288,8 @@
           <button type="button" class="btn-primary" data-proxy="btn-solve" data-i18n="solver.run">▶ 解答実行</button>
           <button type="button" class="btn-secondary" data-proxy="btn-step" data-i18n="solver.step">⏯ ステップ</button>
           <button type="button" class="btn-secondary" data-proxy="btn-auto-step" data-i18n="solver.auto">⏩ 自動 ▶</button>
+          <button type="button" class="btn-secondary" data-proxy="btn-by-cell" data-i18n="solver.byCell">🔲 1マスずつ</button>
+          <button type="button" class="btn-secondary" data-proxy="btn-by-line" data-i18n="solver.byLine">📏 1行・1列ずつ</button>
         </div>
       </div>
 
@@ -643,6 +662,104 @@
     </div><!-- #qr-layout -->
   </div><!-- #tab-qr -->
 
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- タブ: 文字（文字を並べて問題を作る）                     -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="tab-text" class="tab-content">
+    <div id="text-layout">
+      <aside id="text-panel">
+
+        <section class="panel-section">
+          <h3 data-i18n="text.canvas">📐 盤面</h3>
+          <div class="size-inline">
+            <label for="tx-cols" data-i18n="common.cols">横</label>
+            <input type="number" id="tx-cols" value="40" min="5" max="300">
+            <label for="tx-rows" data-i18n="common.rows">縦</label>
+            <input type="number" id="tx-rows" value="24" min="5" max="300">
+          </div>
+          <button type="button" class="btn-secondary" id="tx-fit" data-i18n="text.fit" title="文字が全部入るように、盤面の大きさを広げる・縮める">⤢ 文字に合わせる</button>
+          <div class="ps-help" id="tx-fit-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="text.boxes">🔤 文字ボックス</h3>
+          <div id="tx-box-list"></div>
+          <button type="button" class="btn-secondary" id="tx-add" data-i18n="text.add">＋ 文字ボックスを追加</button>
+        </section>
+
+        <section class="panel-section" id="tx-edit-section">
+          <h3 data-i18n="text.edit">✏ 選んだボックス</h3>
+          <textarea id="tx-text" rows="3" spellcheck="false" data-i18n-placeholder="text.contentPh" placeholder="文字を入力（改行できます）"></textarea>
+          <div class="tx-row">
+            <span class="tx-label" data-i18n="text.direction">向き</span>
+            <label class="tx-radio"><input type="radio" name="tx-dir" id="tx-dir-h" checked> <span data-i18n="text.horizontal">横書き</span></label>
+            <label class="tx-radio"><input type="radio" name="tx-dir" id="tx-dir-v"> <span data-i18n="text.vertical">縦書き</span></label>
+          </div>
+          <label class="tx-field"><span class="tx-label" data-i18n="text.font">フォント</span><select id="tx-font"></select></label>
+          <div class="tx-grid2">
+            <label class="tx-field"><span class="tx-label" data-i18n="text.size">大きさ（マス）</span><input type="number" id="tx-size" min="2" max="300" value="8"></label>
+            <label class="tx-check"><input type="checkbox" id="tx-bold"> <span data-i18n="text.bold">太字</span></label>
+            <label class="tx-field"><span class="tx-label" data-i18n="text.letterSpacing">文字の間隔</span><input type="number" id="tx-letter" min="-10" max="50" value="0"></label>
+            <label class="tx-field"><span class="tx-label" data-i18n="text.lineSpacing">行の間隔</span><input type="number" id="tx-line" min="-10" max="100" value="1"></label>
+            <label class="tx-field"><span class="tx-label">X</span><input type="number" id="tx-x" value="1"></label>
+            <label class="tx-field"><span class="tx-label">Y</span><input type="number" id="tx-y" value="1"></label>
+          </div>
+          <label class="tx-field"><span class="tx-label" data-i18n="text.align">揃え</span>
+            <select id="tx-align">
+              <option value="start" data-i18n="text.alignStart">左（縦書きは上）</option>
+              <option value="center" data-i18n="text.alignCenter">中央</option>
+              <option value="end" data-i18n="text.alignEnd">右（縦書きは下）</option>
+            </select>
+          </label>
+          <div class="ps-help" data-i18n="text.sizeTip">目安：漢字・英数字は8マス以上で答えが1つに決まりやすくなります。かなは線が細いため、極太フォント（Dela Gothic One など）がおすすめです。</div>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="text.finish">🎚 仕上げ</h3>
+          <div class="slider-row">
+            <label><span data-i18n="text.coverage">しきい値（塗りの割合）</span> <span id="tx-coverage-val">50%</span></label>
+            <input type="range" id="tx-coverage" min="10" max="90" step="5" value="50">
+          </div>
+          <label class="tx-check"><input type="checkbox" id="tx-thicken"> <span data-i18n="text.thicken">線を1マス太くする</span></label>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="search.imageTitle">🔎 解ける設定を探す</h3>
+          <button type="button" class="btn-primary" id="tx-search" data-i18n="search.imageRun">🔎 解ける設定を探す</button>
+          <div class="ps-result" id="tx-search-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3 data-i18n="creator.validate">✅ 検証</h3>
+          <label class="tx-check"><input type="checkbox" id="tx-auto-validate" checked> <span data-i18n="text.autoValidate">変更のたびに自動で検証する</span></label>
+          <button type="button" class="btn-secondary" id="tx-validate" data-i18n="creator.validateBtn">解の検証</button>
+          <div id="tx-validate-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section panel-actions">
+          <h3 data-i18n="creator.output">📤 出力</h3>
+          <input type="text" id="tx-name" class="tx-name" data-i18n-placeholder="creator.puzzleName" placeholder="問題名">
+          <button type="button" class="btn-primary" id="tx-transfer" data-i18n="creator.transfer">➡ 解答タブへ渡す</button>
+          <div class="btn-grid-2">
+            <button type="button" class="btn-file" id="tx-save" data-i18n="creator.saveTxt">💾 .txt</button>
+            <button type="button" class="btn-secondary" id="tx-print" data-i18n="creator.print">🖨 印刷用PDF</button>
+          </div>
+        </section>
+
+      </aside>
+
+      <div id="text-main">
+        <div id="tx-toolbar">
+          <label class="tx-mode"><input type="radio" name="tx-mode" id="tx-mode-move" checked> <span data-i18n="text.modeMove">✋ 配置（ドラッグで移動）</span></label>
+          <label class="tx-mode"><input type="radio" name="tx-mode" id="tx-mode-paint"> <span data-i18n="text.modePaint">✏ マスを手直し</span></label>
+          <button type="button" class="btn-secondary" id="tx-clear-edits" data-i18n="text.clearEdits">手直しを消す</button>
+          <span id="tx-info"></span>
+        </div>
+        <div id="tx-canvas-wrap"><canvas id="tx-canvas"></canvas></div>
+      </div>
+    </div>
+  </div><!-- #tab-text -->
+
 </div><!-- #app -->
 
 <!-- ローディングオーバーレイ -->
@@ -663,7 +780,7 @@
       <a class="sf-text" href="https://www.softex-celware.com/post/nonogram-solver-1" target="_blank" rel="noopener" data-i18n="footer.blog">アルゴリズム解説ブログ</a>
     </div>
   </div>
-  <p class="sf-version"><span id="footer-version">v2.4.1</span> ・ <a data-nav="changelog" href="changelog/" data-i18n="nav.changelog">更新履歴</a>
+  <p class="sf-version"><span id="footer-version">v2.5.0</span> ・ <a data-nav="changelog" href="changelog/" data-i18n="nav.changelog">更新履歴</a>
      ・ <a data-nav="links" href="links/" data-i18n="nav.links">パズル雑誌</a></p>
   <p class="sf-aka">Also known as: Nonogram, Picross, Griddlers, Hanjie, Paint by Numbers, Japanese Crossword,
   お絵かきロジック, イラストロジック, ピクロス, ノノグラム, ロジックアート,
@@ -765,6 +882,7 @@
 <script src="js/sample-puzzle.js"></script>
 <script src="js/tab.js"></script>
 <script src="js/main.js"></script>
+<script src="js/visual-solve.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/ai-import.js"></script>
 <script src="js/puzzle-search.js"></script>
@@ -781,6 +899,7 @@
 <!-- ── QRコードタブ JS ── -->
 <script src="qr/qrcode-lib.js"></script>
 <script src="qr/qr-creator.js"></script>
+<script src="text/text-creator.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => QrCreator.init());
 </script>

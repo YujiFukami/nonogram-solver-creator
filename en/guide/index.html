@@ -47,7 +47,7 @@
   <header class="pg-header">
     <div class="pg-left">
       <a class="pg-brand" href="../../en/">Ultimate Nonogram Solver</a>
-      <a class="pg-version" href="../../en/changelog/" title="Changelog">v2.4.1</a>
+      <a class="pg-version" href="../../en/changelog/" title="Changelog">v2.5.0</a>
       <nav class="pg-nav" aria-label="Help">
         <a href="../../en/">Solver</a>
         <a href="../../en/guide/" aria-current="page">How to use</a>
@@ -73,7 +73,8 @@
   <a href="#import">2. Load a puzzle (file, samples, image via AI)</a>
   <a href="#create">3. Create a puzzle from a photo</a>
   <a href="#qr">4. Create a puzzle from a QR code</a>
-  <a href="#save">5. Save and print</a>
+  <a href="#text">5. Create a puzzle from text</a>
+  <a href="#save">6. Save and print</a>
 </nav>
 
 <h2 id="solve">1. Solve a puzzle</h2>
@@ -82,7 +83,7 @@
   <li>Set the number of rows and columns under "Grid Size" and press "Apply" (up to 300 × 300).</li>
   <li>Type the clues into the input field above the grid, starting with row 1. Separate numbers with spaces and press <kbd>Enter</kbd>.</li>
   <li>Input rules: a 1–2 digit number is one clue, a number with 3+ digits is split into single digits (<code>312</code> → 3, 1, 2), <code>.</code> deletes the last clue, <code>..</code> clears the line, <code>0</code> moves to the next line, and <kbd>↑</kbd><kbd>↓</kbd> move between lines. You can also click a clue cell to jump to that line.</li>
-  <li>Press "▶ Solve". Use "⏯ Step" or "⏩ Auto" to watch the solving process step by step.</li>
+  <li>Press "▶ Solve". Use "⏯ Step" or "⏩ Auto" to watch the solving process step by step, or "🔲 Cell by cell" / "📏 Line by line" to replay how the cells are decided at full speed, with the current row or column highlighted in yellow ("Speed" advances more at once for large puzzles).</li>
 </ol>
 <p class="pg-note">The solver uses pure logic, just like a human, and never guesses. If some cells stay undecided, either the puzzle does not have a unique solution or a clue was entered incorrectly.</p>
 
@@ -120,7 +121,19 @@
   <li>Use "Send to Solver" or "🖨 Print PDF" — great for events and puzzle hunts.</li>
 </ol>
 
-<h2 id="save">5. Save and print</h2>
+<h2 id="text">5. Create a puzzle from text</h2>
+<p>The "Text" tab turns words you type into a nonogram — great for names, messages or dates.</p>
+<ol>
+  <li>Set the number of columns and rows under "Grid". If the text overflows or leaves too much space, "⤢ Fit the grid to the text" resizes the grid to fit all of it.</li>
+  <li>Press "＋ Add text box" and type your text (new lines are allowed). You can place as many boxes as you like.</li>
+  <li>For each box, choose horizontal or vertical writing, the font (fonts on your computer or Google Fonts), the size in cells, bold, letter spacing, line spacing and alignment.</li>
+  <li>Drag a box on the grid or enter X and Y to position it. Switch to "Edit cells" to fix individual cells.</li>
+  <li>Press "Find solvable settings" to make the puzzle uniquely solvable while keeping the letters' shape (threshold tuning plus small edge-cell adjustments).</li>
+  <li>Check with "Validate solution", then use "➡ Send to Solver", "💾 .txt" or "🖨 Print PDF".</li>
+</ol>
+<p class="pg-note">Tip: kanji, letters and digits solve well from 8 cells. Kana have thin strokes, so an extra-bold font such as Dela Gothic One works best.</p>
+
+<h2 id="save">6. Save and print</h2>
 <ul>
   <li>"💾 Save" stores the clues as .txt (the same format as the Excel VBA version).</li>
   <li>"🖼 Save as Image" exports the grid as PNG, optionally with clue numbers ("Include hint numbers").</li>

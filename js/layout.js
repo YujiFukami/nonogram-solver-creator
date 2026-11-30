@@ -19,6 +19,7 @@ const Layout = (() => {
     { id: 'side-panel',    tab: 'solver'  },
     { id: 'creator-panel', tab: 'creator' },
     { id: 'qr-panel',      tab: 'qr'      },
+    { id: 'text-panel',    tab: 'text'    },
   ];
 
   // 最初から閉じておく区画（あまり使わないもの）

@@ -116,6 +116,7 @@ function sampleName(sample) {
 
 /** サンプル問題をアプリに読み込む */
 function loadSampleByIndex(index) {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   if (typeof SamplePuzzles === 'undefined' || !SamplePuzzles[index]) return;
   const sample = SamplePuzzles[index];
 
@@ -153,6 +154,7 @@ function loadSampleByIndex(index) {
  * @param {string} type     'success' | 'error' | ''
  */
 function applyPuzzleData(rows, cols, rowHints, colHints, name, message, type = 'success') {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   switchTab('solver');
 
   App.rows = rows;
@@ -292,6 +294,7 @@ function autoZoomFit() {
 
 // ─── サイズ変更 ────────────────────────────────────────────
 function applySize() {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   const newRows = parseInt(el.inputRows.value, 10);
   const newCols = parseInt(el.inputCols.value, 10);
 
@@ -322,6 +325,7 @@ function applySize() {
 
 // ─── ファイル読み込み ─────────────────────────────────────
 async function onFileSelected(e) {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   const file = e.target.files[0];
   if (!file) return;
   el.fileInput.value = ''; // 同じファイルを再選択できるようにリセット
@@ -504,6 +508,7 @@ function _renderPuzzleWithHints(rowHints, colHints, grid) {
 
 // ─── 自動解答（Web Worker） ───────────────────────────────
 function startSolve() {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   if (App.solving) return;
 
   const rowHints = App.hintInput.getRowHints();
@@ -635,6 +640,7 @@ function _initStepSolver() {
  * 1ステップ実行。完了・矛盾・停滞で true（終了）、継続中は false を返す。
  */
 function runStep() {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   if (App.solving) return true;
 
   // 初回
@@ -717,9 +723,10 @@ function toggleAutoStep() {
 }
 
 function startAutoStep() {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   if (App.solving || _autoRunning) return;
   _autoRunning = true;
-  el.btnAutoStep.textContent = '自動ステップ ■';
+  el.btnAutoStep.textContent = (typeof I18n !== 'undefined' && I18n.t('solver.visualStop') !== 'solver.visualStop') ? I18n.t('solver.visualStop') : '■ 停止';
   el.btnAutoStep.classList.add('btn-primary');
   el.btnAutoStep.classList.remove('btn-secondary');
   el.btnStep.disabled = true;
@@ -742,7 +749,7 @@ function startAutoStep() {
 function stopAutoStep() {
   _autoRunning = false;
   if (_autoTimer) { clearTimeout(_autoTimer); _autoTimer = null; }
-  el.btnAutoStep.textContent = '自動ステップ ▶';
+  el.btnAutoStep.textContent = (typeof I18n !== 'undefined') ? I18n.t('solver.auto') : '⏩ 自動 ▶';
   el.btnAutoStep.classList.remove('btn-primary');
   el.btnAutoStep.classList.add('btn-secondary');
   el.btnStep.disabled = false;
@@ -751,6 +758,7 @@ function stopAutoStep() {
 
 // ─── リセット ─────────────────────────────────────────────
 function resetGrid() {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   stopAutoStep();
   _stepSolver = null;
   App.gridCanvas.reset();
@@ -759,6 +767,7 @@ function resetGrid() {
 }
 
 function clearAll() {
+  if (typeof VisualSolve !== 'undefined') VisualSolve.stop();
   if (!confirm('ヒントを含むすべてのデータをクリアします。よろしいですか？')) return;
   stopAutoStep();
   _stepSolver = null;

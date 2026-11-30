@@ -1,0 +1,107 @@
+/* ══════════════════════════════════════════════════════════
+   text-creator.css — 「文字」タブ
+   ══════════════════════════════════════════════════════════ */
+
+#text-layout { display: flex; flex: 1; overflow: hidden; }
+
+#text-panel {
+  width: var(--panel-width);
+  min-width: 0;
+  background: var(--color-panel);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 6px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+#text-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* 上の操作バー */
+#tx-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 6px 10px;
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.tx-mode { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+#tx-clear-edits { width: auto; padding: 3px 10px; font-size: 11px; }
+#tx-info { margin-left: auto; color: var(--color-muted); white-space: nowrap; }
+
+#tx-canvas-wrap { flex: 1; overflow: auto; padding: 8px; min-height: 0; }
+#tx-canvas { display: block; touch-action: none; cursor: move; }
+
+/* 文字ボックスの一覧 */
+#tx-box-list { display: flex; flex-direction: column; gap: 3px; }
+.tx-box-item {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tx-box-item.selected { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary) inset; }
+.tx-box-label {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+  padding: 4px 6px;
+  font-size: 12px;
+  background: #fff;
+  border-radius: 0;
+}
+.tx-box-item.selected .tx-box-label { background: #eff6ff; font-weight: 600; }
+.tx-box-del {
+  flex: 0 0 26px;
+  width: 26px;
+  padding: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--color-danger);
+  font-size: 11px;
+}
+.tx-box-del:hover { background: #fee2e2; }
+
+/* 選んだボックスの設定 */
+#tx-text {
+  width: 100%;
+  resize: vertical;
+  min-height: 52px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 13px;
+}
+#tx-text:focus, .tx-field input:focus, .tx-field select:focus, .tx-name:focus { outline: none; border-color: var(--color-primary); }
+.tx-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+.tx-radio, .tx-check { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; cursor: pointer; }
+.tx-label { font-size: 11px; color: var(--color-muted); white-space: nowrap; }
+.tx-field { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.tx-field input, .tx-field select, .tx-name {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-family: var(--font);
+  background: #fff;
+}
+.tx-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; align-items: end; }
+.tx-grid2 .tx-check { padding-bottom: 4px; }
+#tx-edit-section.tx-disabled > :not(h3) { opacity: .4; pointer-events: none; }
+#tx-validate-result { font-size: 11px; font-weight: 700; line-height: 1.4; }
