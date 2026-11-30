@@ -73,7 +73,7 @@
     "inLanguage": ["ja","en","ru","ko","fr","it","de","es","tr","zh-CN","zh-TW","pl"],
     "browserRequirements": "Requires JavaScript",
     "url": "https://nonogram-solver-creator.vercel.app/",
-    "softwareVersion": "2.5.0",
+    "softwareVersion": "2.6.0",
     "author": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/",
                 "sameAs": ["https://coconala.com/users/737430"] },
     "publisher": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/" }
@@ -109,7 +109,7 @@
   <header id="header">
     <div id="header-left">
       <h1 data-i18n="app.title">最強イラストロジック自動解答</h1>
-      <a data-nav="changelog" href="changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.5.0</a>
+      <a data-nav="changelog" href="changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.6.0</a>
       <nav id="header-nav" aria-label="Help">
         <a data-nav="app" href="./" aria-current="page" data-i18n="nav.app">アプリ</a>
         <a data-nav="guide" href="guide/" data-i18n="nav.guide">使い方</a>
@@ -696,6 +696,12 @@
             <label class="tx-radio"><input type="radio" name="tx-dir" id="tx-dir-v"> <span data-i18n="text.vertical">縦書き</span></label>
           </div>
           <label class="tx-field"><span class="tx-label" data-i18n="text.font">フォント</span><select id="tx-font"></select></label>
+          <button type="button" class="btn-secondary tx-small" id="tx-font-all" data-i18n="text.fontAll">🔤 パソコンのフォントをすべて表示</button>
+          <div class="tx-font-name">
+            <input type="text" id="tx-font-name" data-i18n-placeholder="text.fontName" placeholder="フォント名を入力（例: 江戸勘亭流）">
+            <button type="button" class="btn-secondary" id="tx-font-use" data-i18n="text.fontUse">使う</button>
+          </div>
+          <div id="tx-font-msg" aria-live="polite"></div>
           <div class="tx-grid2">
             <label class="tx-field"><span class="tx-label" data-i18n="text.size">大きさ（マス）</span><input type="number" id="tx-size" min="2" max="300" value="8"></label>
             <label class="tx-check"><input type="checkbox" id="tx-bold"> <span data-i18n="text.bold">太字</span></label>
@@ -780,7 +786,7 @@
       <a class="sf-text" href="https://www.softex-celware.com/post/nonogram-solver-1" target="_blank" rel="noopener" data-i18n="footer.blog">アルゴリズム解説ブログ</a>
     </div>
   </div>
-  <p class="sf-version"><span id="footer-version">v2.5.0</span> ・ <a data-nav="changelog" href="changelog/" data-i18n="nav.changelog">更新履歴</a>
+  <p class="sf-version"><span id="footer-version">v2.6.0</span> ・ <a data-nav="changelog" href="changelog/" data-i18n="nav.changelog">更新履歴</a>
      ・ <a data-nav="links" href="links/" data-i18n="nav.links">パズル雑誌</a></p>
   <p class="sf-aka">Also known as: Nonogram, Picross, Griddlers, Hanjie, Paint by Numbers, Japanese Crossword,
   お絵かきロジック, イラストロジック, ピクロス, ノノグラム, ロジックアート,
