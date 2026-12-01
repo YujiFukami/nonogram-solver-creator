@@ -30,7 +30,23 @@ const DOC_PAGES = ['guide', 'algorithm', 'faq', 'links', 'changelog'];
 const NAV_PAGES = ['guide', 'algorithm', 'faq', 'links'];       // ヘッダーに並べるページ（更新履歴はバージョン表示から）
 const VERSION = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8'));
 const DOC_LANGS = ['ja', 'en'];
-const TODAY = new Date().toISOString().slice(0, 10);
+// 今日の日付（ローカル時刻。toISOString は UTC なので日本の朝9時前に前日になる）
+const TODAY = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
+
+/** 解説ページの最終更新日：本文の modified → 未コミットの変更があれば今日 → git の最終コミット日 → 今日 */
+function docLastmod(lang, slug) {
+  const doc = readDoc(lang, slug);
+  if (doc.modified) return doc.modified;
+  const rel = `content/${lang}/${slug}.html`;
+  try {
+    const { execSync } = require('child_process');
+    const opt = { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] };
+    if (execSync(`git status --porcelain -- "${rel}"`, opt).trim()) return TODAY;
+    const d = execSync(`git log -1 --format=%cs -- "${rel}"`, opt).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch (e) { /* git がなければ今日 */ }
+  return TODAY;
+}
 
 // ─── 翻訳の読み込み（i18n/*.js をそのまま実行して辞書を取り出す） ───
 function loadLocales() {
@@ -144,9 +160,19 @@ function faqJsonLd(body) {
   return items.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items } : null;
 }
 
+/** 見出しの下の「公開日・更新日」（本文に published / modified があるときだけ） */
+function docDates(doc, lang) {
+  const parts = [];
+  if (doc.published) parts.push(`${lang === 'ja' ? '公開' : 'Published'} <time datetime="${doc.published}">${doc.published}</time>`);
+  if (doc.modified) parts.push(`${lang === 'ja' ? '更新' : 'Updated'} <time datetime="${doc.modified}">${doc.modified}</time>`);
+  return parts.length ? `    <p class="pg-dates">${parts.join(lang === 'ja' ? '　／　' : ' · ')}</p>\n` : '';
+}
+
 function buildDocPage(lang, slug) {
   const doc = readDoc(lang, slug);
   const up = lang === 'ja' ? '../' : '../../';          // サイトの先頭への相対パス
+  doc.body = doc.body.replace(/\{\{up\}\}/g, up);
+  if (slug === 'algorithm') doc.body = require('./algo-figs.js').expand(doc.body, lang);  // 図と数式
   const appHref = lang === 'ja' ? up : up + 'en/';
   const docHref = s => (lang === 'ja' ? up : up + 'en/') + s + '/';
   const other = lang === 'ja' ? 'en' : 'ja';
@@ -163,8 +189,13 @@ function buildDocPage(lang, slug) {
   if (faq) ld.push(faq);
   if (slug === 'algorithm') {
     ld.push({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: doc.h1, description: doc.description,
-      inLanguage: lang, url: docUrl(lang, slug),
-      author: { '@type': 'Organization', name: 'SOFTEX CELWARE', url: 'https://www.softex-celware.com/' } });
+      inLanguage: lang, url: docUrl(lang, slug), image: SITE + 'img/og-image.png',
+      ...(doc.published ? { datePublished: doc.published } : {}),
+      ...(doc.modified ? { dateModified: doc.modified } : {}),
+      ...(doc.keywords ? { keywords: doc.keywords } : {}),
+      ...(doc.citation ? { citation: doc.citation.split(/\s*\|\s*/) } : {}),
+      author: { '@type': 'Organization', name: 'SOFTEX CELWARE', url: 'https://www.softex-celware.com/' },
+      publisher: { '@type': 'Organization', name: 'SOFTEX CELWARE', url: 'https://www.softex-celware.com/' } });
   }
 
   const cur = s => (s === slug ? ' aria-current="page"' : '');
@@ -219,7 +250,7 @@ ${JSON.stringify(ld.length === 1 ? ld[0] : ld, null, 2)}
   <main class="pg-main">
     <nav class="pg-crumbs"><a href="${appHref}">${esc(appName)}</a> › <span>${esc(doc.h1)}</span></nav>
     <h1>${esc(doc.h1)}</h1>
-${doc.body}
+${docDates(doc, lang)}${doc.body}
     <p class="pg-cta"><a class="pg-btn pg-primary" href="${appHref}">${lang === 'ja' ? '▶ アプリを使う（無料）' : '▶ Open the solver (free)'}</a></p>
   </main>
 
@@ -243,12 +274,12 @@ function sitemap() {
   for (const l of LANGS) {
     const alts = LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${appUrl(x)}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}"/>`).join('\n');
-    urls.push(`  <url>\n    <loc>${appUrl(l)}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alts}\n  </url>`);
+    urls.push(`  <url>\n    <loc>${appUrl(l)}</loc>\n    <lastmod>${VERSION.date}</lastmod>\n${alts}\n  </url>`);
   }
   for (const s of DOC_PAGES) for (const l of DOC_LANGS) {
     const alts = DOC_LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${docUrl(x, s)}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${docUrl('ja', s)}"/>`).join('\n');
-    urls.push(`  <url>\n    <loc>${docUrl(l, s)}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alts}\n  </url>`);
+    urls.push(`  <url>\n    <loc>${docUrl(l, s)}</loc>\n    <lastmod>${docLastmod(l, s)}</lastmod>\n${alts}\n  </url>`);
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
