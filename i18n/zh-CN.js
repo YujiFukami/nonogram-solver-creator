@@ -131,6 +131,10 @@ I18n.register('zh-CN', {
   'solver.hintLabel.row': '第 {{n}} 行提示:',
   'solver.hintLabel.col': '第 {{n}} 列提示:',
   'solver.hintHelp': '1-2位数字→直接添加  3位以上→分解  [.]删除末尾  [..]全部清除  [0]下一个  [↑↓]移动',
+  'solver.hintPop': '⌫ 删除一个',
+  'solver.hintPopTitle': '删除最后一个数字',
+  'solver.hintClear': '✕ 全部清除',
+  'solver.hintClearTitle': '清除此行/列的全部数字',
   'solver.solvingStatus': '解答中...',
 
   // ── 出题选项卡 ──

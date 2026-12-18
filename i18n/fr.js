@@ -131,6 +131,10 @@ I18n.register('fr', {
   'solver.hintLabel.row': 'Indices ligne {{n}} :',
   'solver.hintLabel.col': 'Indices colonne {{n}} :',
   'solver.hintHelp': '1-2 chiffres→ajouter tel quel  3+ chiffres→diviser  [.]supprimer dernier  [..]tout effacer  [0]suivant  [↑↓]déplacer',
+  'solver.hintPop': '⌫ Effacer',
+  'solver.hintPopTitle': 'Supprimer le dernier nombre',
+  'solver.hintClear': '✕ Tout effacer',
+  'solver.hintClearTitle': 'Effacer tous les nombres de cette ligne/colonne',
   'solver.solvingStatus': 'Résolution en cours...',
 
   // ── Onglet Créateur ──

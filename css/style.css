@@ -503,6 +503,27 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 900px) {
   .hint-input-help { display: none; }
 }
+/* 数字を消すボタン（入力欄の右） */
+#hint-edit-btns { display: flex; gap: 4px; flex-shrink: 0; }
+#hint-edit-btns button {
+  width: auto;
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  touch-action: manipulation; /* スマホで素早く2回押しても拡大しない */
+}
+@media (max-width: 700px) {
+  #hint-edit-btns button { padding: 6px 8px; }
+  /* スマホ幅：入力欄がつぶれないよう、入りきらない物は次の段へ */
+  #hint-input-panel { flex-wrap: wrap; row-gap: 6px; }
+  /* layout.css（後に読む）の min-width: 0 に負けないよう、パネルの id を前に付ける */
+  #hint-input-panel #hint-input-label { flex-shrink: 0; }
+  #hint-input-panel #hint-input-field {
+    flex: 1 1 70px;
+    min-width: 70px;
+    font-size: 16px; /* iPhone は 16px 未満の入力欄を押すと画面を拡大してしまう */
+  }
+}
 
 /* ── 行ヒント（グリッド左側） ────────────────────────────── */
 #row-hints-area {

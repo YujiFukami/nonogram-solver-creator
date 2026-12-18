@@ -131,6 +131,10 @@ I18n.register('pl', {
   'solver.hintLabel.row': 'Wskazówki wiersza {{n}}:',
   'solver.hintLabel.col': 'Wskazówki kolumny {{n}}:',
   'solver.hintHelp': '1-2 cyfry→dodaj  3+ cyfry→podziel  [.]usuń ostatnie  [..]wyczyść  [0]dalej  [↑↓]przesuń',
+  'solver.hintPop': '⌫ Usuń',
+  'solver.hintPopTitle': 'Usuń ostatnią liczbę',
+  'solver.hintClear': '✕ Wyczyść',
+  'solver.hintClearTitle': 'Wyczyść wszystkie liczby w tym wierszu/kolumnie',
   'solver.solvingStatus': 'Rozwiązywanie...',
 
   // ── Zakładka Kreator ──

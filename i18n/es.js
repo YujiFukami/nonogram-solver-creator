@@ -131,6 +131,10 @@ I18n.register('es', {
   'solver.hintLabel.row': 'Pistas de la fila {{n}}:',
   'solver.hintLabel.col': 'Pistas de la columna {{n}}:',
   'solver.hintHelp': '1-2 dígitos→añadir  3+ dígitos→dividir  [.]eliminar último  [..]borrar todo  [0]siguiente  [↑↓]mover',
+  'solver.hintPop': '⌫ Borrar',
+  'solver.hintPopTitle': 'Quitar el último número',
+  'solver.hintClear': '✕ Vaciar',
+  'solver.hintClearTitle': 'Borrar todos los números de esta fila/columna',
   'solver.solvingStatus': 'Resolviendo...',
 
   // ── Pestaña Crear ──

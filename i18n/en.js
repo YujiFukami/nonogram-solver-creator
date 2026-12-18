@@ -131,6 +131,10 @@ I18n.register('en', {
   'solver.hintLabel.row': 'Row {{n}} hints:',
   'solver.hintLabel.col': 'Col {{n}} hints:',
   'solver.hintHelp': '1-2 digits→add as is  3+ digits→split  [.]pop last  [..]clear all  [0]next  [↑↓]move',
+  'solver.hintPop': '⌫ Undo',
+  'solver.hintPopTitle': 'Remove the last number',
+  'solver.hintClear': '✕ Clear',
+  'solver.hintClearTitle': 'Clear all numbers in this row/column',
   'solver.solvingStatus': 'Solving...',
 
   // ── Creator Tab ──

@@ -131,6 +131,10 @@ I18n.register('tr', {
   'solver.hintLabel.row': 'Satır {{n}} ipuçları:',
   'solver.hintLabel.col': 'Sütun {{n}} ipuçları:',
   'solver.hintHelp': '1-2 hane→ekle  3+ hane→böl  [.]sonu sil  [..]tümünü temizle  [0]sonraki  [↑↓]hareket',
+  'solver.hintPop': '⌫ Sil',
+  'solver.hintPopTitle': 'Son sayıyı sil',
+  'solver.hintClear': '✕ Temizle',
+  'solver.hintClearTitle': 'Bu satır/sütundaki tüm sayıları sil',
   'solver.solvingStatus': 'Çözülüyor...',
 
   // ── Oluşturucu Sekmesi ──

@@ -131,6 +131,10 @@ I18n.register('ko', {
   'solver.hintLabel.row': '행 {{n}} 힌트:',
   'solver.hintLabel.col': '열 {{n}} 힌트:',
   'solver.hintHelp': '1-2자리→그대로 추가  3자리 이상→분해  [.]마지막 삭제  [..]전체 삭제  [0]다음  [↑↓]이동',
+  'solver.hintPop': '⌫ 하나 삭제',
+  'solver.hintPopTitle': '마지막 숫자 하나 삭제',
+  'solver.hintClear': '✕ 전체 삭제',
+  'solver.hintClearTitle': '이 행/열의 숫자를 모두 삭제',
   'solver.solvingStatus': '풀이 중...',
 
   // ── 퍼즐 만들기 탭 ──

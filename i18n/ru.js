@@ -131,6 +131,10 @@ I18n.register('ru', {
   'solver.hintLabel.row': 'Подсказки строки {{n}}:',
   'solver.hintLabel.col': 'Подсказки столбца {{n}}:',
   'solver.hintHelp': '1-2 цифры→добавить  3+ цифр→разбить  [.]удалить последнее  [..]очистить  [0]далее  [↑↓]перемещение',
+  'solver.hintPop': '⌫ Удалить',
+  'solver.hintPopTitle': 'Удалить последнее число',
+  'solver.hintClear': '✕ Очистить',
+  'solver.hintClearTitle': 'Очистить все числа в этой строке/столбце',
   'solver.solvingStatus': 'Решение...',
 
   // ── Вкладка «Создание» ──

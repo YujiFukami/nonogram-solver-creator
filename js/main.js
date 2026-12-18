@@ -81,6 +81,8 @@ function init() {
     inputField:   $('hint-input-field'),
     inputLabel:   $('hint-input-label'),
     inputCurrent: $('hint-input-current'),
+    popButton:    $('hint-btn-pop'),
+    clearButton:  $('hint-btn-clear'),
     rows: App.rows,
     cols: App.cols,
     cellSize: App.gridCanvas.cellSize,

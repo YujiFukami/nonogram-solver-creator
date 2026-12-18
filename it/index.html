@@ -74,7 +74,7 @@
     "inLanguage": ["ja","en","ru","ko","fr","it","de","es","tr","zh-CN","zh-TW","pl"],
     "browserRequirements": "Requires JavaScript",
     "url": "https://nonogram-solver-creator.vercel.app/it/",
-    "softwareVersion": "2.6.2",
+    "softwareVersion": "2.6.3",
     "author": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/",
                 "sameAs": ["https://coconala.com/users/737430"] },
     "publisher": { "@type": "Organization", "name": "SOFTEX CELWARE", "url": "https://www.softex-celware.com/" }
@@ -110,7 +110,7 @@
   <header id="header">
     <div id="header-left">
       <h1 data-i18n="app.title">Crucipixel — Risolutore definitivo</h1>
-      <a data-nav="changelog" href="en/changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.6.2</a>
+      <a data-nav="changelog" href="en/changelog/" id="app-version" class="app-version" title="更新履歴 / Changelog">v2.6.3</a>
       <nav id="header-nav" aria-label="Help">
         <a data-nav="app" href="it/" aria-current="page" data-i18n="nav.app">App</a>
         <a data-nav="guide" href="en/guide/" data-i18n="nav.guide">Come si usa</a>
@@ -282,6 +282,10 @@
       <div id="hint-input-panel">
         <span id="hint-input-label">行 1 のヒント:</span>
         <input type="text" id="hint-input-field" autocomplete="off" spellcheck="false">
+        <span id="hint-edit-btns">
+          <button type="button" id="hint-btn-pop" class="btn-secondary" data-i18n="solver.hintPop" data-i18n-title="solver.hintPopTitle" title="Rimuovi l’ultimo numero">⌫ Cancella</button>
+          <button type="button" id="hint-btn-clear" class="btn-danger" data-i18n="solver.hintClear" data-i18n-title="solver.hintClearTitle" title="Cancella tutti i numeri di questa riga/colonna">✕ Svuota</button>
+        </span>
         <span id="hint-input-help" class="hint-input-help" data-i18n="solver.hintHelp">1-2 cifre→aggiungi  3+ cifre→dividi  [.]rimuovi ultimo  [..]cancella tutto  [0]avanti  [↑↓]sposta</span>
         <span id="hint-input-current"></span>
         <!-- 左メニューを閉じたときに出す解答ボタン（左メニューのボタンをそのまま押す） -->
@@ -783,7 +787,7 @@
       <a class="sf-text" href="https://www.softex-celware.com/post/nonogram-solver-1" target="_blank" rel="noopener" data-i18n="footer.blog">Blog sull’algoritmo (giapponese)</a>
     </div>
   </div>
-  <p class="sf-version"><span id="footer-version">v2.6.2</span> ・ <a data-nav="changelog" href="en/changelog/" data-i18n="nav.changelog">Novità</a>
+  <p class="sf-version"><span id="footer-version">v2.6.3</span> ・ <a data-nav="changelog" href="en/changelog/" data-i18n="nav.changelog">Novità</a>
      ・ <a data-nav="links" href="en/links/" data-i18n="nav.links">Riviste</a></p>
   <p class="sf-aka">Also known as: Nonogram, Picross, Griddlers, Hanjie, Paint by Numbers, Japanese Crossword,
   お絵かきロジック, イラストロジック, ピクロス, ノノグラム, ロジックアート,

@@ -131,6 +131,10 @@ I18n.register('ja', {
   'solver.hintLabel.row': '行 {{n}} のヒント:',
   'solver.hintLabel.col': '列 {{n}} のヒント:',
   'solver.hintHelp': '1-2桁数字→単体追加  3桁以上数字→分解  [.]末尾削除  [..]全クリア  [0]次へ  [↑↓]移動',
+  'solver.hintPop': '⌫ 1つ消す',
+  'solver.hintPopTitle': '最後の数字を1つ消す',
+  'solver.hintClear': '✕ 全部消す',
+  'solver.hintClearTitle': 'この行・列の数字を全部消す',
   'solver.solvingStatus': '解答中...',
 
   // ── 問題作成タブ ──

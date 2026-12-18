@@ -16,6 +16,8 @@ class HintInput {
     this.colContainer   = options.colContainer;
     this.inputField     = options.inputField;     // <input> for typing
     this.inputLabel     = options.inputLabel;      // <span> for "行 X のヒント:"
+    this.popButton      = options.popButton;       // <button> 末尾の数字を1つ消す
+    this.clearButton    = options.clearButton;     // <button> その行/列の数字を全部消す
     this.inputCurrent   = options.inputCurrent;    // <span> for current hints display
     this.rows           = options.rows;
     this.cols           = options.cols;
@@ -155,6 +157,26 @@ class HintInput {
         this._moveLine(1);
       }
     });
+
+    // 消すボタン（スマホでは「.」「..」の説明が出ないため、押すだけで消せるようにする）
+    // 押してもキーボードが閉じないよう、押した瞬間に入力欄からフォーカスを外さない
+    const keepFocus = (e) => e.preventDefault();
+    if (this.popButton) {
+      this.popButton.addEventListener('mousedown', keepFocus);
+      this.popButton.addEventListener('click', () => this._editCurrent('.'));
+    }
+    if (this.clearButton) {
+      this.clearButton.addEventListener('mousedown', keepFocus);
+      this.clearButton.addEventListener('click', () => this._editCurrent('..'));
+    }
+  }
+
+  /** 選択中の行/列に「.」（末尾削除）か「..」（全消去）を当てる。入力途中の文字は捨てる */
+  _editCurrent(op) {
+    if (!this.inputField) return;
+    this.inputField.value = op;
+    this._commitInput();
+    this.inputField.focus();
   }
 
   _selectLine(type, index) {

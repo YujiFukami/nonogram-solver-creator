@@ -131,6 +131,10 @@ I18n.register('de', {
   'solver.hintLabel.row': 'Hinweise Zeile {{n}}:',
   'solver.hintLabel.col': 'Hinweise Spalte {{n}}:',
   'solver.hintHelp': '1-2 Ziffern→hinzufügen  3+ Ziffern→aufteilen  [.]letztes entfernen  [..]alles löschen  [0]weiter  [↑↓]bewegen',
+  'solver.hintPop': '⌫ Löschen',
+  'solver.hintPopTitle': 'Letzte Zahl entfernen',
+  'solver.hintClear': '✕ Leeren',
+  'solver.hintClearTitle': 'Alle Zahlen dieser Zeile/Spalte löschen',
   'solver.solvingStatus': 'Wird gelöst...',
 
   // ── Tab Ersteller ──
